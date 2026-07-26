@@ -5,14 +5,14 @@ on:
 jobs:
 
     job-1-test:
-        Build:    #Unique Job Id
+        name: Build    #Name on UI
         runs-on: ubuntu-latest
         steps:
             - name: Build
               run: echo "successfully completed job-1-test"
 
     job-2-test:
-        Test: #Unique Job Id
+        name: Test #Name on UI
         runs-on: ubuntu-latest
         needs: job-1-test   # single job dependency
         steps:
@@ -20,7 +20,7 @@ jobs:
               run: echo "successfully completed job-2-test" 
 
     job-3-test:
-        Deploy:    #Unique Job Id
+        name: Deploy    #Name on UI
         runs-on: ubuntu-latest
         needs: [job-1-test, job-2-test]  # multiple job dependencies
         steps:
@@ -28,7 +28,7 @@ jobs:
               run: echo "successfully completed job-3-test"
 
     job-4-test:
-        Deploy2: #Unique Job Id
+        name: Deploy2  #Name on UI
         runs-on: ubuntu-latest
         needs:  # multiple list job dependencies
             - job-1-test
