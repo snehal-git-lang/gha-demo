@@ -1,0 +1,11 @@
+name: Webhook-push
+on:
+  push:
+jobs:
+  job-1-test:
+    runs-on: ubuntu-latest
+    steps:
+      -name: push-step
+      run: |
+        echo "Webhook event push is successfully triggered!" 
+        echo "Job is successfully completed" 
