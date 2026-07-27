@@ -1,0 +1,15 @@
+name: Webhook-push-main
+on:
+    push:
+        branches:
+            - main      # main branch
+            - 'main/**' # & branch whose suffix starts with main
+jobs:
+    myjob:
+        name: Webhook-push-main
+        runs-on: ubuntu-latest
+        steps:
+            - name: push step
+                run: |
+                    echo "Job is triggeres as soon as you commit the code"
+                    echo "The file is pushed to main branch"
