@@ -1,0 +1,14 @@
+name: Run Test
+on:
+    push:   # You need to push the code via git or VS code
+
+jobs:
+    Test:
+        name: Run Test
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout code
+              uses: actions/checkout@v4  # Get repository files into the runner
+
+            - name: execute test
+              run: echo "Test is Passed!"   
