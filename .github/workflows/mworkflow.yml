@@ -1,0 +1,8 @@
+name: Main Workflow
+on:
+    push:
+jobs:
+    call-workflow:
+        name: Call Reusable Workflow
+        uses: ./.github/workflows/reusable.yml
+        

@@ -1,0 +1,13 @@
+# This workflow is reusable like module and will be called.
+name: Greet
+on:
+    workflow_call:
+jobs:
+    Myjob:
+        name: Greet
+        runs-on: ubuntu-latest
+        steps:
+            - name: Greet step
+              run: |
+               echo "Consistency is the key to success"
+               echo "It not about how good you are, it's about how badly you want it"
