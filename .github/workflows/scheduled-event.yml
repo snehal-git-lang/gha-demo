@@ -1,0 +1,14 @@
+name: Daily Maintenance Schedule
+on:
+    schedule: 
+        -cron: '25 12 * * *' # This cron expression means the worklow at specific time
+
+jobs:
+    day-checks:
+        name: Schedule Maintenance
+        runs-on: ubuntu-latest
+        steps:
+            - name: Log Schedule Info
+            run: |
+                 echo "Scheduled job triggers successfully at 12:25 pm UTC - 5:55 pm IST"
+                 echo "Current system is up to date"
