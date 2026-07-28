@@ -1,0 +1,18 @@
+name: Deploy App
+on:
+    workflow_run:
+        workflows: ["Run Test"]
+        types: 
+            - completed
+jobs:
+    deploy:
+        name: Deploy
+        runs-on: ubuntu-latest
+        # This condition ensures the job only runs if the previous workflow run was successful
+        if: ${{ github.event.workflow_run.conclusion == 'success'}}
+        
+        steps:
+            - name:  deploy step
+              run: echo "Application is deployed successfully"
+
+                       
