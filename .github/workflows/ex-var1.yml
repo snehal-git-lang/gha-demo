@@ -14,6 +14,6 @@ jobs:
               env: # Step level variables
                   user_profile: "Devops Engineer"
               run: |
-                echo "User Name: $env.user_name"
-                echo "User Age: $env.user_age"
-                echo "User Profile: $env.user_profile"
+                echo "User Name: ${{env.user_name}}"
+                echo "User Age: ${{env.user_age}}"
+                echo "User Profile: ${{env.user_profile}}"
