@@ -1,0 +1,19 @@
+# Example using environment, workflow, job and step level variables
+name: Practice Variables
+on:
+    workflow_dispatch:
+jobs:
+    myjob:
+        name: Showcase Variables
+        runs-on: ubuntu-latest
+        env: #Environment level variables
+            user_name: "Snehal Salve"
+            user_age: 27
+        steps:
+            - name: Step 1
+              env: # Step level variables
+                  user_profile: "Devops Engineer"
+              run: |
+                echo "User Name: $env.user_name"
+                echo "User Age: $env.user_age"
+                echo "User Profile: $env.user_profile"
