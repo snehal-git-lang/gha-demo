@@ -1,0 +1,28 @@
+# Example of runner, inpute, outputs variables
+name: Practice Variables
+on:
+    workflow_dispatch:
+        inputs:
+            favorite_food:
+                description: "What is your favorite food?"
+                required: true
+                default: "Pizza"
+jobs:
+    myjob:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Show-Input-and-Runner-variables
+              id: step_one
+              run: |
+                  # Input variable: Uses the test you typed
+                  echo "You love eating ${{ github.inputs.favorite_food }}"
+
+                  # Runner variable: Uses the runner name
+                  echo "This test is running on ${{ runner.os }}"
+
+                  # Output variable: We save a message to use in the next step
+                  echo "MY_MESSAGE= Hardwork beats talent" >> $GITHUB_OUTPUT
+
+            - name: Show-Output-variable
+              run: echo "My message is ${{steps.step_one.outputs.MY_MESSAGE}}" # Using the output variable
+        
