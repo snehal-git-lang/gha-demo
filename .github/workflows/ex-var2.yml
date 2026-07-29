@@ -1,5 +1,5 @@
 # Example of runner, inpute, outputs variables
-name: Practice Variables
+name: Practice Variables2
 on:
     workflow_dispatch:
         inputs:
