@@ -15,7 +15,7 @@ jobs:
               id: step_one
               run: |
                   # Input variable: Uses the test you typed
-                  echo "You love eating ${{ github.inputs.favorite_food }}"
+                  echo "You love eating ${{ inputs.favorite_food }}"
 
                   # Runner variable: Uses the runner name
                   echo "This test is running on ${{ runner.os }}"
