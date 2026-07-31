@@ -1,0 +1,17 @@
+name: Workflow Status checks
+on:
+    workflow_dispatch:
+jobs:
+    myjobs:
+        runs-on: ubuntu-latest
+        steps:
+
+            - name: Github Context variables
+              id: set_actor 
+              run: echo "Github-Actor= ${{github.actor}}" >> $GITHUB_OUTPUT
+        
+
+            - name: status checks
+              if: success() && steps.set_actor.outputs.Github-Actor !=' '
+              run: echo "Success! The actor is ${{steps.set_actor.outputs.Github-Actor}}"
+
