@@ -1,0 +1,11 @@
+name:  Job Dependencies
+on:
+  workflow_dispatch:
+jobs:
+    job1: # Unique job id contains alphanumeric characters
+      name:  Build #Name on UI
+      runs-on: ubuntu-latest
+      steps:
+          - name: s1
+            run:  echo "I am buidling somethings"
+
