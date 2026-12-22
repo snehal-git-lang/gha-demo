@@ -6,6 +6,6 @@ jobs:
       name:  Build #Name on UI
       runs-on: ubuntu-latest
       steps:
-          - name: s1
+          - name: step1
             run:  echo "I am buidling somethings"
 
