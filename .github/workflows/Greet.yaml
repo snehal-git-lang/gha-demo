@@ -1,5 +1,5 @@
 name:  Hello DevOps!
-on:  workflow_dispatch
+on:  workflow_dispatch:
 jobs:
     job1:  #Unique ID of the job
         name:  Greet #Display name of the job
