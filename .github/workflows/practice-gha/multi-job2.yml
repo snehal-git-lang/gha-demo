@@ -2,19 +2,22 @@ name: Multiple Dependencies
 on: 
   push
 jobs:
-  Build:  
-  runs-on: ubuntu-latest
-  steps:    
-    run: echo "Build job successfully executed!"
-
-  Test:
+  job1:
     runs-on: ubuntu-latest
-    needs: Build
-    steps:  
-      run: echo "Test job succesfully executed!"
+    steps: 
+      - name: Build  
+        run: echo "Build job successfully executed!"
 
-  Deploy:
-    runs-on:  ubuntu
-    needs: [Build, Test]
+  job2:  
+    runs-on: ubuntu-latest
+    needs: job1
     steps:
-      run: echo "Deployment is completed successfully" 
+      - name: Test
+        run: echo "Test job succesfully executed!"
+
+  job3:   
+    runs-on: ubuntu-latest
+    needs: [job1, job2]
+    steps:
+        - name: Deploy
+          run: echo "Deployment is completed successfully" 
