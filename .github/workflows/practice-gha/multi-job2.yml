@@ -17,7 +17,7 @@ jobs:
 
   job3:   
     runs-on: ubuntu-latest
-    needs: [job1, job2]
+    needs: job2
     steps:
         - name: Deploy
           run: echo "Deployment is completed successfully" 
